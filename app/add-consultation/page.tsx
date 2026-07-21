@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
-export default function AddConsultation() {
+function AddConsultationForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const editId = searchParams.get("id");
@@ -226,5 +226,12 @@ export default function AddConsultation() {
         </form>
       </div>
     </main>
+  );
+}
+export default function AddConsultation() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <AddConsultationForm />
+    </Suspense>
   );
 }
